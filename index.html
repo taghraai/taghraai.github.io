@@ -129,10 +129,11 @@ const ua=navigator.userAgent,src=/Instagram/i.test(ua)?'instagram':/FBAN|FBAV|FB
 /* Anonymous counter: page opened, button tapped, real browser opened. No names, no addresses, nothing that outlives the visit. Add ?test to a link to stay out of the numbers. */
 let sid='';try{sid=sessionStorage.getItem('sid')||''}catch(e){}if(!sid){sid=Math.random().toString(36).slice(2,12).padEnd(10,'0');try{sessionStorage.setItem('sid',sid)}catch(e){}}
 const test=/[?&]test/.test(location.search),count=ev=>{if(!test)try{navigator.sendBeacon('https://kwakrxgmfydsdrwxwjbo.supabase.co/functions/v1/hit',['raha',ev,src,os,sid].join('|'))}catch(e){}};count('view');
-const shop='https://taghraai.gumroad.com/l/rayyeh-jismek/RAYYEH?utm_source='+src+'&utm_medium=';
+/* Two codes with the same price: Gumroad keeps the code of each sale, which tells whether the shop was open in the app (RAYYEH) or in the browser (RAYYEH2). */
+const shop=(c,m)=>'https://taghraai.gumroad.com/l/rayyeh-jismek/'+c+'?utm_source='+src+'&utm_medium='+m;
 
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|musical_ly|BytedanceWebview|TikTok|Snapchat/i.test(ua);
-const web=shop+(inApp?'inapp':'browser'),hop='taghraai.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');/* Gumroad keeps only the page a buyer came from, so the address says where the shop was opened: /?app inside the app, /go.html in the browser. */
+const web=inApp?shop('RAYYEH','inapp'):shop('RAYYEH2','browser'),hop='taghraai.github.io/go.html?f='+src+'&s='+sid+(test?'&test':'');/* Gumroad keeps only the page a buyer came from, so the address says where the shop was opened: /?app inside the app, /go.html in the browser. */
 if(inApp)try{history.replaceState(null,'','/?app'+(test?'&test':''));const r=document.createElement('meta');r.name='referrer';r.content='unsafe-url';document.head.append(r)}catch(e){}
 go.href=web;$('on').href=web;
 const out=os=='android'?'intent://'+hop+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url='+encodeURIComponent(web)+';end':os=='ios'?'x-safari-https://'+hop:web;
